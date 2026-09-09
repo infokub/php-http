@@ -1,0 +1,14 @@
+{
+    "name": "infokub/http",
+    "description": "Infokub generic HTTP client (cURL wrapper)",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Infokub\\Http\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*"
+    }
+}
