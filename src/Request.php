@@ -120,4 +120,27 @@ final class Request
 
         return $headers;
     }
+	
+	public function bearer(): ?string
+	{
+		$authorization = $this->headers['Authorization']
+			?? $this->headers['authorization']
+			?? null;
+
+		if ($authorization === null) {
+			return null;
+		}
+
+		if (
+			!preg_match(
+				'/^Bearer\s+(.+)$/i',
+				$authorization,
+				$matches,
+			)
+		) {
+			return null;
+		}
+
+		return $matches[1];
+	}
 }
