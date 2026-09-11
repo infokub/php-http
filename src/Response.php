@@ -25,21 +25,21 @@ final class Response
     }
 
     public static function error(
-        Throwable $exception
-    ): static {
-        if (self::$errorHandler !== null) {
-            $response = (self::$errorHandler)($exception);
+		Throwable $exception
+	): static {
+		if (self::$errorHandler !== null) {
+			$response = (self::$errorHandler)($exception);
 
-            if ($response instanceof static) {
-                return $response;
-            }
-        }
+			if ($response instanceof static) {
+				return $response;
+			}
+		}
 
-        return new static(
-            body: 'Internal Server Error',
-            status: 500,
-        );
-    }
+		return new static(
+			$exception->getMessage(),
+			500
+		);
+	}
 
     public function body(): mixed
     {
