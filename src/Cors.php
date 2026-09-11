@@ -56,16 +56,17 @@ final class Cors
 
     public static function send(): void
     {
-        if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'OPTIONS') {
-            return;
-        }
-
+        
         foreach (self::$headers as $name => $value) {
             header(sprintf('%s: %s', $name, $value));
         }
 
-        http_response_code(204);
+		if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') == 'OPTIONS') {
+            
+			http_response_code(204);
 
-        exit;
+			exit;
+        }
+		
     }
 }
