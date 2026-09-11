@@ -36,7 +36,7 @@ final class Response
         }
 
         return new static(
-            body: 'Internal Server Error',
+            body: body: $exception->getMessage(),
             status: 500,
         );
     }
