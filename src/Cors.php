@@ -17,6 +17,13 @@ final class Cors
         self::$headers['Access-Control-Allow-Origin'] = $origin;
     }
 
+	public static function allowCredentials(bool $allow = true): void
+    {
+        self::$headers['Access-Control-Allow-Credentials'] = $allow
+            ? 'true'
+            : 'false';
+    }
+	
     public static function allowMethods(array $methods): void
     {
         self::$headers['Access-Control-Allow-Methods'] = implode(
@@ -36,6 +43,7 @@ final class Cors
     public static function allowStandard(string $origin): void
     {
         self::allowOrigin($origin);
+        self::allowCredentials();
 
         self::allowMethods([
             'GET',
