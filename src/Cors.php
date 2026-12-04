@@ -14,16 +14,33 @@ final class Cors
 
     public static function allowOrigin(string $origin): void
     {
-        self::$headers['Access-Control-Allow-Origin'] = $origin;
+        $allowedOrigins = array_map(
+            static fn(string $value): string => rtrim(trim($value), '/'),
+            explode(',', $origin),
+        );
+
+        $requestOrigin = rtrim(
+            trim($_SERVER['HTTP_ORIGIN'] ?? ''),
+            '/',
+        );
+
+        if (
+            $requestOrigin !== ''
+            && in_array($requestOrigin, $allowedOrigins, true)
+        ) {
+            self::$headers['Access-Control-Allow-Origin'] = $requestOrigin;
+        }
+
+        self::$headers['Vary'] = 'Origin';
     }
 
-	public static function allowCredentials(bool $allow = true): void
+    public static function allowCredentials(bool $allow = true): void
     {
         self::$headers['Access-Control-Allow-Credentials'] = $allow
             ? 'true'
             : 'false';
     }
-	
+
     public static function allowMethods(array $methods): void
     {
         self::$headers['Access-Control-Allow-Methods'] = implode(
@@ -64,17 +81,13 @@ final class Cors
 
     public static function send(): void
     {
-        
         foreach (self::$headers as $name => $value) {
             header(sprintf('%s: %s', $name, $value));
         }
 
-		if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') == 'OPTIONS') {
-            
-			http_response_code(204);
-
-			exit;
+        if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+            http_response_code(204);
+            exit;
         }
-		
     }
 }
